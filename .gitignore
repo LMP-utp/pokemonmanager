@@ -1,0 +1,7 @@
+*.sqlite
+.venv_pokemon_luis_montes/
+__pycache__/
+*.py[cod]
+.idea/
+.env
+*.sqlite3
