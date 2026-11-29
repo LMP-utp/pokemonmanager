@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Capturas</h1>
+    <ul>
+        <li>Pikachu</li>
+        <li>Staryu</li>
+    </ul>
+    <table>
+        <tr>
+            <th>Especies</th>
+            <th>nivel</th>
+        </tr>
+        <tr>
+            <td>Pikachu</td>
+            <td>5</td>
+        </tr>
+    </table>
+
+    <p>{{ data.nombre }}</p>
+    <p>{{ data.numero_pokedex }}</p>
+
+    {% for pokemon in data %}
+    <p>{{ pokemon.nombre }}</p>
+    <p>{{ pokemon.numero_pokedex }}</p>
+    {% endfor %}
+
+    
+
+</body>
+</html>

@@ -4,3 +4,35 @@ from django.http import HttpResponse
 
 def inicio(request):
     return HttpResponse("Bienvenido a Pókemon Luis Montes")
+
+
+def detalle(request, pk):
+    return HttpResponse(f"Captura solicitada: {pk}")
+
+def pokemon_list(request):
+
+    #data_context = {
+    #    'nombre': 'Charmander',
+    #    'numero_pokedex': '5'
+    #}
+
+    data_context = [
+        {
+        'nombre': 'Charmander',
+        'numero_pokedex': '5'
+        },
+        {
+            'nombre': 'Ditto',
+            'numero_pokedex': '15'
+        },
+        {
+            'nombre': 'Pikachu',
+            'numero_pokedex': '25'
+        },
+        {
+            'nombre': 'Geodude',
+            'numero_pokedex': '35'
+        },
+    ]
+
+    return render(request, 'pokemon/home_2.html', context={'data': data_context})
