@@ -6,12 +6,15 @@ admin.site.register([])
 
 @admin.register(Entrenador)
 class EntrenadorAdmin(admin.ModelAdmin):
-    list_display = ('id', 'nombre', 'region')
+    pass
+    #list_display = ('id', 'nombre', 'region')
 
 @admin.register(EspeciePokemon)
 class EspeciePokemonAdmin(admin.ModelAdmin):
-    list_display = ('id','nombre','numero_pokedex','tipo')
+    pass
+    #list_display = ('id','nombre','numero_pokedex','tipo')
 
 @admin.register(PokemonCapturado)
 class PokemonCapturadoAdmin(admin.ModelAdmin):
-    list_display = ('id', 'apodo' , 'nivel', 'entrenador_id', 'especie_id')
+    pass
+    #list_display = ('id', 'apodo' , 'nivel', 'entrenador_id', 'especie_id')
