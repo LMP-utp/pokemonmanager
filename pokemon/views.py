@@ -9,6 +9,13 @@ def inicio(request):
 def detalle(request, pk):
     return HttpResponse(f"Captura solicitada: {pk}")
 
+def pokemon(request):
+    data_mensaje = {
+        "titulo": "Bienvenido al app de Pokemon Trainer Manager",
+    }
+
+    return render(request, "pokemon/bienvenida.html",data_mensaje)
+
 def pokemon_list(request):
 
     #data_context = {
