@@ -25,4 +25,4 @@ class PokemonCapturado(models.Model):
     nivel = models.PositiveIntegerField(default=1)
 
     def __str__(self):
-        return self.nombre
+        return "{} de {}".format(self.apodo, self.entrenador.nombre)

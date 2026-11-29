@@ -6,15 +6,24 @@ admin.site.register([])
 
 @admin.register(Entrenador)
 class EntrenadorAdmin(admin.ModelAdmin):
-    pass
-    #list_display = ('id', 'nombre', 'region')
+    
+    list_display = ('id', 'nombre', 'region')
+    list_filter = ("region",)
+    search_fields = ("nombre", "region")
+    fields = ("region", "nombre")
+    ordering = ("nombre",)
+    list_per_page = 4
+    readonly_fields = ("id",)
 
 @admin.register(EspeciePokemon)
 class EspeciePokemonAdmin(admin.ModelAdmin):
-    pass
-    #list_display = ('id','nombre','numero_pokedex','tipo')
+    list_display = ("id", "numero_pokedex", "nombre")
+    search_fields = ("nombre",)
+    ordering = ("numero_pokedex",)
 
 @admin.register(PokemonCapturado)
 class PokemonCapturadoAdmin(admin.ModelAdmin):
-    pass
-    #list_display = ('id', 'apodo' , 'nivel', 'entrenador_id', 'especie_id')
+    list_display = ("id", "especie", "entrenador", "apodo", "nivel")
+    list_filter = ("entrenador__region", "especie")
+    search_fields = ("apodo", "especie__nombre", "entrenador__nombre")
+    list_select_related = ("entrenador", "especie")
