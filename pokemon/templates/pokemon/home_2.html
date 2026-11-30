@@ -39,11 +39,11 @@
 {% endfor %}
 {% endcomment %}
 
- <h3>Lista de pokemons registrados</h3>
+<h3>Lista de pokemons registrados</h3>
 
-    <div class="card-body">
-        <table class="table table-striped">
-            <thead>
+<div class="card-body">
+    <table class="table table-striped">
+        <thead>
             <tr>
                 <th scope="col">#</th>
                 <th scope="col">Nombre</th>
@@ -51,25 +51,110 @@
                 <th scope="col">Número en Pokedex</th>
                 <th scope="col">Acción</th>
             </tr>
-            </thead>
-            <tbody>
+        </thead>
+        <tbody>
             {% for pokemon in data %}
-                <tr>
-                    <th scope="row">{{ forloop.counter }}</th>
-                    <td><p>{{ pokemon.nombre }}</p></td>
-                    <td><p>{{ pokemon.region }}</p></td>
-                    <td><p>{{ pokemon.numero_pokedex }}</p></td>
-                    <td>
-                        <a class="btn-subtle theme-primary" href="" role="button">Editar</a>
-                        <a class="btn-subtle theme-danger" href="" role="button">Eliminar</a>
-                    </td>
-                </tr>
+            <tr>
+                <th scope="row">{{ forloop.counter }}</th>
+                <td>
+                    <p>{{ pokemon.nombre }}</p>
+                </td>
+                <td>
+                    <p>{{ pokemon.region }}</p>
+                </td>
+                <td>
+                    <p>{{ pokemon.numero_pokedex }}</p>
+                </td>
+                <td>
+                    <a class="btn-subtle theme-primary" href="" role="button">Editar</a>
+                    <a class="btn-subtle theme-danger" href="" role="button">Eliminar</a>
+                </td>
+            </tr>
             {% endfor %}
 
-            </tbody>
-        </table>
+        </tbody>
+    </table>
+    <br><br>
+    <hr>
+    <br>
+    <h3>Tarea</h3>
+    <br>
+    <p>2da tabla</p>
+    <br>
 
-    </div>
-    <button type="button" class="btn-solid theme-success">Entrenar Pókemon</button>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">Nombre</th>
+                <th scope="col">Región</th>
+                <th scope="col">Número en Pokedex</th>
+                <th scope="col">Nivel</th>
+                <th scope="col">Acción</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            {% for pokemon in data %}
+            {% if pokemon.region == "Kanto" and pokemon.nivel >= 30 %}
+            <tr>
+                <td scope="row">{{ forloop.counter }}</td>
+                <td><p>{{ pokemon.nombre }}</p></td>
+                <td><p>{{ pokemon.region }}</p></td>
+                <td><p>{{ pokemon.numero_pokedex }}</p></td>
+                <td><p>{{ pokemon.nivel }}</p></td>
+                <td>
+                    <a class="btn-subtle theme-primary" href="" role="button">Editar</a>
+                    <a class="btn-subtle theme-danger" href="" role="button">Eliminar</a>
+                </td>
+            </tr>
+            {% endif %}
+            {% endfor %}
+
+        </tbody>
+    </table>
+
+    <br>
+    <br>
+    <p>3ra tabla</p>
+    <br>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">Nombre</th>
+                <th scope="col">Región</th>
+                <th scope="col">Número en Pokedex</th>
+                <th scope="col">Nivel</th>
+                <th scope="col">Nro. Registro</th>
+                <th scope="col">Acción</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for pokemon in data|dictsortreversed:"nivel" %}
+            <tr>
+                <td scope="row">{{ forloop.counter }}</td>
+                <td><p>{{ pokemon.nombre }}</p></td>
+                <td><p>{{ pokemon.region }}</p></td>
+                <td><p>{{ pokemon.numero_pokedex }}</p></td>
+                <td><p>{{ pokemon.nivel }}</p></td>
+                <td><p>{{ forloop.counter }}</p></td>
+                <td>
+                    <a class="btn-subtle theme-primary" href="" role="button">Editar</a>
+                    <a class="btn-subtle theme-danger" href="" role="button">Eliminar</a>
+                </td>
+            </tr>
+            {% endfor %}
+            <tr>
+                <td colspan="5">Cantidad total de pokemons:</td>
+                <td colspan="2">{{ data|length }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+<br>
+<button type="button" class="btn-solid theme-success">Entrenar Pókemon</button>
 
 {% endblock %}
